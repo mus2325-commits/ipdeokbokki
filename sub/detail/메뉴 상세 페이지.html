@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>메뉴 상세 페이지</title>
+  <!-- Pretendard 폰트 (DemiLight 350, Regular 400, Medium 500, Bold 700 지원) -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <!-- Iconify CDN -->
+  <script src="https://code.iconify.design/iconify-icon/2.1.0/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- 최상단 공통 헤더 (이전 화면과 동일 규격) -->
+    <header class="top-header">
+      <a href="#" class="logo">LOGO</a>
+      <button type="button" class="menu-btn" aria-label="전체 메뉴">
+        <iconify-icon icon="lucide:menu" width="24" height="24"></iconify-icon>
+      </button>
+    </header>
+
+    <!-- 타이틀 헤더 -->
+    <div class="title-header">
+      <button type="button" class="back-btn" aria-label="뒤로가기">
+        <iconify-icon icon="ep:arrow-left" width="22" height="22"></iconify-icon>
+      </button>
+      <h1 class="page-title">떡볶이 타이틀 작성</h1>
+    </div>
+
+    <main class="content">
+      <!-- 메뉴 설명 섹션 -->
+      <section class="menu-intro-section">
+        <!-- 가로 353, 세로 300 이미지 영역 -->
+        <div class="menu-image-placeholder">
+          <!-- 추후 이미지 첨부 시: <img src="이미지경로.jpg" alt="떡볶이 타이틀 작성"> -->
+        </div>
+
+        <h2 class="menu-title">떡볶이 타이틀 작성</h2>
+        <p class="menu-desc">메뉴 설명 문구</p>
+
+        <!-- 원산지 정보 버튼 (353 x 60) -->
+        <button type="button" class="origin-btn">
+          <div class="origin-left">
+            <iconify-icon icon="mdi:information-outline" width="20" height="20"></iconify-icon>
+            <span>원산지 정보/영양 정보/알레르기 유발 물질</span>
+          </div>
+          <iconify-icon icon="ep:arrow-right" class="origin-arrow" width="16" height="16"></iconify-icon>
+        </button>
+
+        <!-- 기본 가격 -->
+        <div class="base-price-row">
+          <span class="price-label">가격</span>
+          <span class="price-value" id="basePrice" data-price="12000">12,000원</span>
+        </div>
+      </section>
+
+      <!-- 구분선 (얇은 선으로 통일) -->
+      <hr class="divider-thin" />
+
+      <!-- 옵션 섹션 (라디오 단일 선택) -->
+      <section class="option-section">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="section-title">옵션</span>
+          <iconify-icon icon="ep:arrow-up" class="accordion-icon" width="20" height="20"></iconify-icon>
+        </button>
+
+        <ul class="option-list radio-group">
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:radiobox-blank" class="radio-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">순한맛</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item active" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:radiobox-marked" class="radio-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">보통맛</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:radiobox-blank" class="radio-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">매운맛</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 구분선 -->
+      <hr class="divider-thin" />
+
+      <!-- 토핑 추가 섹션 (체크박스 다중 선택) -->
+      <section class="option-section">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="section-title">토핑 추가</span>
+          <iconify-icon icon="ep:arrow-up" class="accordion-icon" width="20" height="20"></iconify-icon>
+        </button>
+
+        <ul class="option-list check-group">
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">추가 토핑명</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">추가 토핑명</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">추가 토핑명</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">추가 토핑명</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 구분선 -->
+      <hr class="divider-thin" />
+
+      <!-- 사이드 추가 섹션 (체크박스 다중 선택) -->
+      <section class="option-section">
+        <button type="button" class="accordion-header" aria-expanded="true">
+          <span class="section-title">사이드 추가</span>
+          <iconify-icon icon="ep:arrow-up" class="accordion-icon" width="20" height="20"></iconify-icon>
+        </button>
+
+        <ul class="option-list check-group">
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">사이드 메뉴1</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">사이드 메뉴2</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">사이드 메뉴3</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+          <li class="option-item" data-price="0">
+            <div class="option-left">
+              <iconify-icon icon="mdi:checkbox-blank-outline" class="check-icon" width="24" height="24"></iconify-icon>
+              <span class="option-name">사이드 메뉴4</span>
+            </div>
+            <span class="option-price">+0원</span>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!-- 하단 고정 주문 바 -->
+    <footer class="order-bar">
+      <div class="order-summary-top">
+        <span class="summary-menu-name">떡볶이 타이틀 작성</span>
+        <span class="summary-unit-price" id="unitPriceText">12,000원</span>
+      </div>
+
+      <div class="order-summary-middle">
+        <!-- 수량 조절 버튼 (130 x 40) -->
+        <div class="quantity-control">
+          <button type="button" class="qty-btn minus disabled" id="minusBtn" aria-label="수량 빼기">
+            <iconify-icon icon="ic:round-minus" width="20" height="20"></iconify-icon>
+          </button>
+          <span class="qty-value" id="qtyValue">1</span>
+          <button type="button" class="qty-btn plus" id="plusBtn" aria-label="수량 추가">
+            <iconify-icon icon="ic:round-plus" width="20" height="20"></iconify-icon>
+          </button>
+        </div>
+
+        <!-- 총 금액 -->
+        <div class="total-price-box">
+          <span class="total-price" id="totalPriceText">총 12,000원</span>
+        </div>
+      </div>
+
+      <!-- 주문하기 버튼 (354 x 55) -->
+      <button type="button" class="submit-order-btn">주문하기</button>
+    </footer>
+  </div>
+
+  <script>
+    // 아코디언 열고 접기
+    document.querySelectorAll('.accordion-header').forEach(header => {
+      header.addEventListener('click', () => {
+        const isExpanded = header.getAttribute('aria-expanded') === 'true';
+        header.setAttribute('aria-expanded', !isExpanded);
+        const list = header.nextElementSibling;
+        const icon = header.querySelector('.accordion-icon');
+
+        if (isExpanded) {
+          list.style.display = 'none';
+          icon.style.transform = 'rotate(180deg)';
+        } else {
+          list.style.display = 'flex';
+          icon.style.transform = 'rotate(0deg)';
+        }
+      });
+    });
+
+    // 금액 계산 및 업데이트 함수
+    const basePrice = 12000;
+    let quantity = 1;
+
+    function updatePrices() {
+      let extraPrice = 0;
+      document.querySelectorAll('.option-item.active').forEach(item => {
+        extraPrice += parseInt(item.dataset.price || 0, 10);
+      });
+
+      const unitPrice = basePrice + extraPrice;
+      const totalPrice = unitPrice * quantity;
+
+      document.getElementById('unitPriceText').textContent = unitPrice.toLocaleString() + '원';
+      document.getElementById('totalPriceText').textContent = '총 ' + totalPrice.toLocaleString() + '원';
+    }
+
+    // 라디오 옵션 선택 (단일 선택)
+    document.querySelectorAll('.radio-group .option-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const group = item.closest('.radio-group');
+        group.querySelectorAll('.option-item').forEach(el => {
+          el.classList.remove('active');
+          el.querySelector('.radio-icon').setAttribute('icon', 'mdi:radiobox-blank');
+        });
+        item.classList.add('active');
+        item.querySelector('.radio-icon').setAttribute('icon', 'mdi:radiobox-marked');
+        updatePrices();
+      });
+    });
+
+    // 체크박스 옵션 선택 (다중 선택)
+    document.querySelectorAll('.check-group .option-item').forEach(item => {
+      item.addEventListener('click', () => {
+        const icon = item.querySelector('.check-icon');
+        item.classList.toggle('active');
+        if (item.classList.contains('active')) {
+          icon.setAttribute('icon', 'mdi:checkbox-marked');
+        } else {
+          icon.setAttribute('icon', 'mdi:checkbox-blank-outline');
+        }
+        updatePrices();
+      });
+    });
+
+    // 수량 증감 제어
+    const minusBtn = document.getElementById('minusBtn');
+    const plusBtn = document.getElementById('plusBtn');
+    const qtyValue = document.getElementById('qtyValue');
+
+    minusBtn.addEventListener('click', () => {
+      if (quantity > 1) {
+        quantity--;
+        qtyValue.textContent = quantity;
+        if (quantity === 1) {
+          minusBtn.classList.add('disabled');
+        }
+        updatePrices();
+      }
+    });
+
+    plusBtn.addEventListener('click', () => {
+      quantity++;
+      qtyValue.textContent = quantity;
+      if (quantity > 1) {
+        minusBtn.classList.remove('disabled');
+      }
+      updatePrices();
+    });
+  </script>
+</body>
+</html>
